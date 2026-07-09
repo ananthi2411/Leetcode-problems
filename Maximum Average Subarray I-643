@@ -1,0 +1,9 @@
+class Solution(object):
+    def findMaxAverage(self, nums, k):
+        currentWindow = sum(nums[:k])
+        maxAverage = currentWindow
+        for i in range(len(nums)-k):
+            currentWindow = currentWindow+(nums[i+k]-nums[i])
+            maxAverage = max(maxAverage,currentWindow)
+        return maxAverage/float(k)
+        
